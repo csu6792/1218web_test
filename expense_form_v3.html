@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>支出憑證黏貼單（費用核銷請示單）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #111827;
+    --line: #111827;
+    --soft: #f4f5f7;
+    --focus: #eaf2ff;
+    --hover: #f6f9fe;
+    --accent: #2563eb;
+    --danger: #c62828;
+    --danger-soft: #fdecec;
+  }
+
+  body {
+    font-family: "PMingLiU", "MingLiU", "新細明體", "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;
+    background: #dfe4ea;
+    background-image: radial-gradient(circle at 20% 0%, #eef2f7 0, transparent 50%);
+    color: #1f2937;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, textarea { font-family: inherit; }
+
+  /* ===== 工具列 ===== */
+  .toolbar {
+    position: sticky; top: 0; z-index: 50;
+    background: #1b2638;
+    color: #f1f5f9;
+    padding: 0 24px;
+    height: 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.25);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif;
+  }
+  .tb-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .tb-icon {
+    width: 32px; height: 32px; border-radius: 8px; background: var(--accent);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .tb-title { font-size: 15px; font-weight: 700; letter-spacing: 1px; line-height: 1.2; }
+  .tb-sub { font-size: 12px; color: #94a3b8; font-weight: 400; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tb-actions { display: flex; gap: 8px; align-items: center; }
+  .tb-sep { width: 1px; height: 22px; background: #3b4a63; margin: 0 4px; }
+
+  .btn {
+    appearance: none; border: 1px solid transparent; border-radius: 7px;
+    height: 34px; padding: 0 14px;
+    font-size: 13.5px; font-weight: 600; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 7px;
+    transition: background .15s, border-color .15s, transform .05s;
+    white-space: nowrap;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #1d4ed8; }
+  .btn-ghost { background: transparent; color: #e2e8f0; border-color: #475569; }
+  .btn-ghost:hover { background: #2a3850; }
+  .btn-danger-ghost { background: transparent; color: #fca5a5; border-color: #6b3a3f; }
+  .btn-danger-ghost:hover { background: #3b2328; }
+
+  /* ===== 紙張 ===== */
+  .page-wrapper { padding: 28px 12px 64px; display: flex; justify-content: center; }
+  .a4-sheet {
+    width: 210mm; min-height: 297mm; background: #fff;
+    padding: 14mm 16mm;
+    box-shadow: 0 1px 2px rgba(0,0,0,.08), 0 12px 32px rgba(15,23,42,.16);
+    border-radius: 2px;
+    display: flex; flex-direction: column; position: relative;
+  }
+
+  .header { position: relative; text-align: center; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
+  .doc-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 22pt; font-weight: 700; letter-spacing: 8px; color: #000; line-height: 1.3; margin-left: 6px; }
+  .doc-subtitle { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 11pt; color: #374151; letter-spacing: 3px; margin-top: 4px; }
+  .header-meta { position: absolute; right: 0; bottom: 10px; text-align: right; font-size: 9.5pt; }
+  .meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
+  .meta-label { font-weight: 700; white-space: nowrap; }
+  .meta-input {
+    width: 140px; border: none; border-bottom: 1px solid #9ca3af;
+    font-size: 9.5pt; font-family: inherit; text-align: center; padding: 2px 4px;
+    background: transparent; outline: none; color: #000; transition: background .15s, border-color .15s;
+  }
+  .meta-input:hover { background: var(--hover); }
+  .meta-input:focus { border-bottom-color: var(--accent); background: var(--focus); }
+
+  /* ===== 表格 ===== */
+  table.form-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 14px; }
+  table.form-table th, table.form-table td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: middle; font-size: 10.5pt; }
+  table.form-table th {
+    background: var(--soft); color: var(--ink);
+    font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif;
+    font-weight: 700; text-align: center; letter-spacing: 1.5px;
+  }
+  .req { color: var(--danger); margin-left: 2px; font-family: sans-serif; }
+
+  td.cell { position: relative; transition: background .15s, box-shadow .15s; }
+  td.cell:hover { background: var(--hover); }
+  td.cell:focus-within { background: var(--focus); box-shadow: inset 0 0 0 2px var(--accent); }
+  td.cell.invalid { background: var(--danger-soft); box-shadow: inset 0 0 0 2px var(--danger); }
+
+  .cell-input, .cell-textarea {
+    width: 100%; border: none; background: transparent;
+    font-size: 10.5pt; font-family: inherit; color: #000; outline: none; padding: 2px 4px; border-radius: 3px;
+  }
+  .cell-input::placeholder, .cell-textarea::placeholder { color: #a3acb9; }
+  .cell-textarea { resize: none; line-height: 1.45; display: block; }
+
+  .cell-msg {
+    display: none; font-family: "Noto Sans TC","Microsoft JhengHei",sans-serif;
+    font-size: 8.5pt; color: var(--danger); padding: 1px 4px 0; line-height: 1.3;
+  }
+  td.cell.invalid .cell-msg { display: block; }
+
+  .amount-row th, .amount-row td { padding-top: 11px; padding-bottom: 11px; }
+  .chinese-amount-input { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 12.5pt; font-weight: 700; letter-spacing: 2px; color: var(--ink); }
+  .chinese-amount-input[readonly] { cursor: default; }
+  .currency-wrapper { display: flex; align-items: center; gap: 4px; }
+  .currency-symbol { font-size: 12pt; font-weight: 700; color: var(--ink); }
+  .num-amount-input { font-size: 13pt; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+
+  .checkbox-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 9.5pt; }
+  .checkbox-item {
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; white-space: nowrap;
+    padding: 3px 8px; border: 1px solid #cdd3dc; border-radius: 4px; background: #fff; transition: all .12s;
+  }
+  .checkbox-item:hover { border-color: var(--accent); background: var(--hover); }
+  .checkbox-item:has(input:checked) { border-color: var(--accent); background: var(--focus); font-weight: 700; }
+  .checkbox-item input { width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; margin: 0; }
+
+  .sign-cell { height: 76px; vertical-align: top !important; padding: 4px 6px !important; }
+  .sign-note { width: 100%; height: 64px; border: none; background: transparent; resize: none; font-family: inherit; font-size: 9.5pt; color: #374151; outline: none; text-align: center; }
+
+  /* ===== 憑證黏貼處 ===== */
+  .attach-section { flex: 1; display: flex; flex-direction: column; margin-top: 2px; min-height: 120mm; }
+  .attach-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 12px; }
+  .attach-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 11.5pt; font-weight: 700; color: #000; letter-spacing: 2px; white-space: nowrap; }
+  .attach-hint { font-size: 8.5pt; color: #4b5563; text-align: right; }
+  .attach-box {
+    flex: 1; border: 1.5px dashed #8a94a3; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center; padding: 16px;
+    background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 10px, #f6f7f9 10px, #f6f7f9 20px);
+  }
+  .attach-watermark { color: #9ca3af; font-size: 11pt; text-align: center; line-height: 1.8; letter-spacing: 1px; pointer-events: none; user-select: none; }
+
+  /* ===== 通知 / 對話框 ===== */
+  .toast-wrap { position: fixed; top: 68px; right: 20px; z-index: 100; display: flex; flex-direction: column; gap: 10px; width: min(360px, calc(100vw - 32px)); font-family: "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif; }
+  .toast {
+    display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 8px;
+    background: #fff; border: 1px solid #e2e8f0; border-left: 4px solid var(--accent);
+    box-shadow: 0 10px 28px rgba(15,23,42,.2); animation: tin .2s ease-out;
+  }
+  .toast.success { border-left-color: #1b7a3d; }
+  .toast.error { border-left-color: var(--danger); }
+  .toast .t-title { font-weight: 700; font-size: 13.5px; color: #111827; }
+  .toast .t-msg { font-size: 12.5px; color: #4b5563; margin-top: 1px; }
+  .toast .t-close { margin-left: auto; border: none; background: none; cursor: pointer; color: #94a3b8; font-size: 18px; line-height: 1; }
+  .toast.leaving { opacity: 0; transform: translateX(16px); transition: all .2s; }
+  @keyframes tin { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+
+  .overlay { position: fixed; inset: 0; z-index: 90; background: rgba(15,23,42,.5); display: none; align-items: center; justify-content: center; padding: 16px; font-family: "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif; }
+  .overlay.show { display: flex; animation: fade .15s; }
+  .modal { width: min(400px, 100%); background: #fff; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,.35); padding: 22px 22px 18px; }
+  .modal h3 { font-size: 16px; margin-bottom: 6px; color: #111827; }
+  .modal p { font-size: 13.5px; color: #4b5563; }
+  .modal-foot { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+  .modal .btn-plain { background: #fff; color: #1f2937; border-color: #cbd5e1; }
+  .modal .btn-plain:hover { background: #f1f5f9; }
+  .modal .btn-danger { background: var(--danger); color: #fff; }
+  .modal .btn-danger:hover { background: #a82020; }
+  @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+
+  /* ===== 響應式 ===== */
+  @media (max-width: 820px) {
+    .toolbar { height: auto; padding: 10px 12px; flex-wrap: wrap; }
+    .tb-sub { display: none; }
+    .a4-sheet { width: 100%; min-height: auto; padding: 16px; }
+    .header-meta { position: static; margin-top: 8px; }
+    .meta-row { justify-content: center; }
+    .attach-header { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .attach-hint { text-align: left; }
+  }
+
+  /* ===== 列印 ===== */
+  @page { size: A4 portrait; margin: 10mm; }
+  @media print {
+    body { background: #fff; background-image: none; }
+    .toolbar, .toast-wrap, .overlay { display: none !important; }
+    .page-wrapper { padding: 0; display: block; }
+    .a4-sheet { width: 100%; min-height: 277mm; box-shadow: none; border-radius: 0; padding: 2mm 4mm; margin: 0; }
+    table.form-table th { background: var(--soft) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    td.cell, td.cell:hover, td.cell:focus-within, td.cell.invalid { background: transparent !important; box-shadow: none !important; }
+    .cell-msg { display: none !important; }
+    .attach-box { background: #fff !important; border: 1.5px dashed #666 !important; }
+    .attach-watermark { color: #d1d5db !important; }
+    .checkbox-item { border-color: transparent !important; background: transparent !important; padding: 0; }
+    input, textarea { border-color: transparent !important; background: transparent !important; box-shadow: none !important; }
+    .meta-input { border-bottom: 1px solid #9ca3af !important; }
+    input::placeholder, textarea::placeholder { color: transparent !important; }
+    .req { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="toolbar">
+  <div class="tb-left">
+    <div class="tb-icon">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </div>
+    <div>
+      <div class="tb-title">支出憑證黏貼單</div>
+      <div class="tb-sub">點選表格欄位直接輸入，金額自動轉為中文大寫</div>
+    </div>
+  </div>
+  <div class="tb-actions">
+    <button type="button" class="btn btn-danger-ghost" id="btnReset">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      清空
+    </button>
+    <span class="tb-sep"></span>
+    <button type="button" class="btn btn-ghost" id="btnWord">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      存檔 Word
+    </button>
+    <button type="button" class="btn btn-primary" id="btnPrint">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      列印 / 另存 PDF
+    </button>
+  </div>
+</header>
+
+<main class="page-wrapper">
+  <section class="a4-sheet" id="sheet">
+
+    <div class="header">
+      <h1 class="doc-title">支出憑證黏貼單</h1>
+      <div class="doc-subtitle">費用核銷請示單</div>
+      <div class="header-meta">
+        <div class="meta-row">
+          <span class="meta-label">申請日期：</span>
+          <input type="date" id="applyDate" class="meta-input" />
+        </div>
+      </div>
+    </div>
+
+    <table class="form-table">
+      <colgroup><col style="width:17%"/><col style="width:33%"/><col style="width:17%"/><col style="width:33%"/></colgroup>
+      <tbody>
+        <tr>
+          <th>申請人<span class="req">*</span></th>
+          <td class="cell" data-field="applicant">
+            <input type="text" id="applicant" class="cell-input" placeholder="請輸入姓名" />
+            <div class="cell-msg">請輸入申請人姓名</div>
+          </td>
+          <th>單位</th>
+          <td class="cell">
+            <input type="text" id="department" class="cell-input" placeholder="請輸入單位" />
+          </td>
+        </tr>
+        <tr>
+          <th>身分證字號</th>
+          <td class="cell"><input type="text" id="idNumber" class="cell-input" placeholder="請輸入身分證字號" maxlength="10" /></td>
+          <th>聯絡手機</th>
+          <td class="cell"><input type="text" id="phone" class="cell-input" placeholder="09xx-xxx-xxx" inputmode="tel" maxlength="12" /></td>
+        </tr>
+        <tr>
+          <th>申請事由／用途<span class="req">*</span></th>
+          <td colspan="3" class="cell" data-field="reason">
+            <textarea id="reason" class="cell-textarea" rows="2" placeholder="請簡述支出事由與採購項目"></textarea>
+            <div class="cell-msg">請填寫申請事由</div>
+          </td>
+        </tr>
+        <tr class="amount-row">
+          <th>合計金額<span class="req">*</span></th>
+          <td colspan="2" class="cell">
+            <input type="text" id="amountChinese" class="cell-input chinese-amount-input" readonly tabindex="-1" placeholder="輸入右側數字將自動轉換" />
+          </td>
+          <td class="cell" data-field="amountNumber">
+            <div class="currency-wrapper">
+              <span class="currency-symbol">NT$</span>
+              <input type="text" id="amountNumber" class="cell-input num-amount-input" inputmode="numeric" maxlength="15" />
+            </div>
+            <div class="cell-msg">請輸入大於 0 的金額</div>
+          </td>
+        </tr>
+        <tr>
+          <th>買受人統一編號</th>
+          <td class="cell"><input type="text" id="taxId" class="cell-input" maxlength="8" inputmode="numeric" placeholder="8 碼統編" /></td>
+          <th>付款方式</th>
+          <td>
+            <div class="checkbox-group">
+              <label class="checkbox-item"><input type="checkbox" id="payCash" /> 現金</label>
+              <label class="checkbox-item"><input type="checkbox" id="payTransfer" /> 匯款／轉帳</label>
+              <label class="checkbox-item"><input type="checkbox" id="payPetty" /> 零用金</label>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="form-table sign-table">
+      <colgroup><col style="width:100%"/></colgroup>
+      <thead><tr><th>核准／批示</th></tr></thead>
+      <tbody>
+        <tr><td class="sign-cell cell"><textarea class="sign-note" id="signApprover" placeholder="（簽章／批示處）"></textarea></td></tr>
+      </tbody>
+    </table>
+
+    <div class="attach-section">
+      <div class="attach-header">
+        <div class="attach-title">單據憑證黏貼處</div>
+        <div class="attach-hint">請將發票／收據由左至右、由上而下整齊黏貼於虛線框內，勿超出邊界</div>
+      </div>
+      <div class="attach-box">
+        <div class="attach-watermark">
+          請於此處貼上發票、收據等原始憑證<br />
+          （若有多張請依序層疊黏貼，並露出金額與統編資訊）
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal">
+    <h3 id="mTitle">確定要清空表單嗎？</h3>
+    <p>已填寫的內容將無法復原。</p>
+    <div class="modal-foot">
+      <button type="button" class="btn btn-plain" id="mCancel">取消</button>
+      <button type="button" class="btn btn-danger" id="mOk">確認清空</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var DEFAULT_TAX_ID = '72130262';
+
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  /* 金額 → 中文大寫 */
+  var DIG = ['零','壹','貳','參','肆','伍','陸','柒','捌','玖'];
+  var UNI = ['','拾','佰','仟'];
+  var BIG = ['','萬','億','兆'];
+  function groupToCn(g) {
+    var s = '', zero = false;
+    for (var i = 3; i >= 0; i--) {
+      var d = Math.floor(g / Math.pow(10, i)) % 10;
+      if (d === 0) { if (s !== '') zero = true; }
+      else { if (zero) { s += '零'; zero = false; } s += DIG[d] + UNI[i]; }
+    }
+    return s;
+  }
+  function toChinese(raw) {
+    var digits = String(raw).replace(/\D/g, '');
+    if (!digits) return '';
+    var n = Number(digits);
+    if (!isFinite(n) || n === 0) return '零元整';
+    var groups = [];
+    while (n > 0) { groups.push(n % 10000); n = Math.floor(n / 10000); }
+    var out = '', pending = false;
+    for (var i = groups.length - 1; i >= 0; i--) {
+      var g = groups[i];
+      if (g === 0) { if (out) pending = true; continue; }
+      if (out && (pending || g < 1000)) out += '零';
+      out += groupToCn(g) + BIG[i];
+      pending = false;
+    }
+    return out + '元整';
+  }
+  function rawAmount() { return $('amountNumber').value.replace(/\D/g, ''); }
+  function fmt(raw) { var d = String(raw).replace(/\D/g, ''); return d ? Number(d).toLocaleString('en-US') : ''; }
+  function syncAmount() { $('amountChinese').value = toChinese(rawAmount()); }
+
+  /* 通知 */
+  function toast(type, title, msg, ms) {
+    var wrap = $('toastWrap');
+    var el = document.createElement('div'); el.className = 'toast ' + type;
+    var box = document.createElement('div');
+    var t = document.createElement('div'); t.className = 't-title'; t.textContent = title; box.appendChild(t);
+    if (msg) { var m = document.createElement('div'); m.className = 't-msg'; m.textContent = msg; box.appendChild(m); }
+    var x = document.createElement('button'); x.type = 'button'; x.className = 't-close'; x.setAttribute('aria-label', '關閉'); x.textContent = '×';
+    el.appendChild(box); el.appendChild(x); wrap.appendChild(el);
+    var closed = false;
+    function close() { if (closed) return; closed = true; el.classList.add('leaving'); setTimeout(function () { el.remove(); }, 200); }
+    x.addEventListener('click', close);
+    setTimeout(close, ms || 3500);
+    while (wrap.children.length > 4) wrap.firstChild.remove();
+  }
+
+  /* 確認對話框 */
+  var resolver = null, lastFocus = null;
+  function confirmClear() {
+    return new Promise(function (resolve) {
+      resolver = resolve; lastFocus = document.activeElement;
+      $('overlay').classList.add('show'); $('mCancel').focus();
+    });
+  }
+  function closeModal(v) {
+    $('overlay').classList.remove('show');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+    if (resolver) { var r = resolver; resolver = null; r(v); }
+  }
+  $('mOk').addEventListener('click', function () { closeModal(true); });
+  $('mCancel').addEventListener('click', function () { closeModal(false); });
+  $('overlay').addEventListener('mousedown', function (e) { if (e.target === this) closeModal(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('overlay').classList.contains('show')) closeModal(false); });
+
+  /* 必填檢查（僅在列印／匯出時觸發） */
+  var RULES = {
+    applicant: function () { return $('applicant').value.trim() !== ''; },
+    reason: function () { return $('reason').value.trim() !== ''; },
+    amountNumber: function () { var a = rawAmount(); return a !== '' && Number(a) > 0; }
+  };
+  var ORDER = ['applicant', 'reason', 'amountNumber'];
+  function cellOf(k) { return document.querySelector('td[data-field="' + k + '"]'); }
+  function validate() {
+    var first = null;
+    ORDER.forEach(function (k) {
+      var ok = RULES[k]();
+      cellOf(k).classList.toggle('invalid', !ok);
+      if (!ok && !first) first = k;
+    });
+    return first;
+  }
+  ORDER.forEach(function (k) {
+    var el = $(k);
+    el.addEventListener('input', function () {
+      var c = cellOf(k);
+      if (c.classList.contains('invalid') && RULES[k]()) c.classList.remove('invalid');
+    });
+  });
+  function guard(verb) {
+    var bad = validate();
+    if (bad) {
+      toast('error', '尚有必填欄位未填寫', '請補齊標示紅色的欄位後再' + verb + '。', 4200);
+      var c = cellOf(bad);
+      c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      var inp = c.querySelector('input, textarea');
+      setTimeout(function () { if (inp) inp.focus({ preventScroll: true }); }, 250);
+      return false;
+    }
+    return true;
+  }
+
+  /* 列印 */
+  $('btnPrint').addEventListener('click', function () {
+    if (!guard('列印')) return;
+    toast('success', '已開啟列印視窗', '可於列印對話框選擇「另存為 PDF」。', 2800);
+    setTimeout(function () { window.print(); }, 120);
+  });
+
+  /* 匯出 Word */
+  $('btnWord').addEventListener('click', function () {
+    if (!guard('匯出')) return;
+    var clone = $('sheet').cloneNode(true);
+    clone.querySelectorAll('.cell-msg').forEach(function (n) { n.remove(); });
+    clone.querySelectorAll('input, textarea').forEach(function (el) {
+      if (el.type === 'checkbox') {
+        var mark = document.createElement('span');
+        mark.textContent = el.checked ? '☑ ' : '☐ ';
+        el.parentNode.insertBefore(mark, el); el.remove(); return;
+      }
+      var span = document.createElement('span');
+      span.style.whiteSpace = 'pre-wrap';
+      var v = $(el.id) ? $(el.id).value : el.value;
+      if (el.type === 'date' && v) {
+        var p = v.split('-');
+        span.textContent = (parseInt(p[0], 10) - 1911) + '.' + p[1] + '.' + p[2];
+      } else if (el.id === 'amountNumber') {
+        span.textContent = fmt(v);
+      } else { span.textContent = v || ''; }
+      el.parentNode.replaceChild(span, el);
+    });
+    var css =
+      'body{font-family:"PMingLiU","MingLiU","新細明體","Noto Serif TC",serif;font-size:11pt;color:#000;margin:12mm}' +
+      '.header{text-align:center;margin-bottom:12pt;padding-bottom:8pt;border-bottom:2px solid #000}' +
+      '.doc-title{font-family:"DFKai-SB","標楷體","KaiTi",serif;font-size:20pt;font-weight:bold;letter-spacing:6px;margin:0}' +
+      '.doc-subtitle{font-family:"DFKai-SB","標楷體","KaiTi",serif;font-size:11pt;letter-spacing:2px;margin-top:4pt}' +
+      '.header-meta{text-align:right;font-size:10pt;margin-top:4pt}' +
+      'table.form-table{width:100%;border-collapse:collapse;margin-bottom:12pt}' +
+      'table.form-table th,table.form-table td{border:1px solid #000;padding:6pt 8pt;font-size:10.5pt;vertical-align:middle}' +
+      'table.form-table th{background:#f4f5f7;font-family:"DFKai-SB","標楷體","KaiTi",serif;font-weight:bold;text-align:center}' +
+      '.req{display:none}.sign-cell{height:60pt;vertical-align:top}' +
+      '.attach-title{font-family:"DFKai-SB","標楷體","KaiTi",serif;font-size:11pt;font-weight:bold;margin-bottom:4pt}' +
+      '.attach-hint{font-size:9pt;color:#555;margin-bottom:4pt}' +
+      '.attach-box{border:1.5pt dashed #666;min-height:80mm;text-align:center;color:#999;padding:16pt}' +
+      '.chinese-amount-input,.num-amount-input{font-weight:bold}';
+    var html =
+      '<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
+      '<head><meta charset="utf-8"><title>支出憑證黏貼單</title>' +
+      '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->' +
+      '<style>' + css + '</style></head><body>' + clone.innerHTML + '</body></html>';
+    var blob = new Blob(['\ufeff', html], { type: 'application/msword' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = '支出憑證黏貼單_' + ($('applyDate').value || todayStr()) + '.doc';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+    toast('success', 'Word 檔案已匯出', a.download, 3200);
+  });
+
+  /* 清空 */
+  function resetForm() {
+    ['applicant','department','idNumber','phone','reason','amountNumber','amountChinese','signApprover'].forEach(function (id) { $(id).value = ''; });
+    ['payCash','payTransfer','payPetty'].forEach(function (id) { $(id).checked = false; });
+    $('applyDate').value = todayStr();
+    $('taxId').value = DEFAULT_TAX_ID;
+    document.querySelectorAll('td.invalid').forEach(function (c) { c.classList.remove('invalid'); });
+  }
+  $('btnReset').addEventListener('click', function () {
+    confirmClear().then(function (ok) { if (ok) { resetForm(); toast('success', '表單已清空', '', 2200); } });
+  });
+
+  /* 金額輸入 */
+  $('amountNumber').addEventListener('input', function () {
+    this.value = this.value.replace(/[^\d,]/g, '');
+    syncAmount();
+  });
+  $('amountNumber').addEventListener('focus', function () { this.value = rawAmount(); });
+  $('amountNumber').addEventListener('blur', function () { this.value = fmt(this.value); });
+  $('taxId').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
+  $('idNumber').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
+
+  /* 初始化 */
+  $('applyDate').value = todayStr();
+  $('taxId').value = DEFAULT_TAX_ID;
+  syncAmount();
+})();
+</script>
+</body>
+</html>
