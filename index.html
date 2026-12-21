@@ -19,14 +19,15 @@
   }
 
   body {
-    font-family: "PMingLiU", "MingLiU", "新細明體", "Noto Serif TC", "Source Han Serif TC", "Songti TC", serif;
+    font-family: "DFKai-SB", "BiauKai", "標楷體", "KaiTi", "STKaiti", serif;
     background: #dfe4ea;
     background-image: radial-gradient(circle at 20% 0%, #eef2f7 0, transparent 50%);
     color: #1f2937;
     line-height: 1.55;
     -webkit-font-smoothing: antialiased;
   }
-  button, input, textarea { font-family: inherit; }
+  button { font-family: inherit; }
+  input, textarea, .cell-input, .cell-textarea, .sign-note, .meta-input { font-family: "DFKai-SB", "BiauKai", "標楷體", "KaiTi", "STKaiti", serif !important; }
 
   /* ===== 工具列 ===== */
   .toolbar {
@@ -77,14 +78,14 @@
   }
 
   .header { position: relative; text-align: center; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
-  .doc-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 22pt; font-weight: 700; letter-spacing: 8px; color: #000; line-height: 1.3; margin-left: 6px; }
-  .doc-subtitle { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 11pt; color: #374151; letter-spacing: 3px; margin-top: 4px; }
-  .header-meta { position: absolute; right: 0; bottom: 10px; text-align: right; font-size: 9.5pt; }
+  .doc-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 24pt; font-weight: 700; letter-spacing: 8px; color: #000; line-height: 1.3; margin-left: 6px; }
+  .doc-subtitle { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 14pt; color: #374151; letter-spacing: 3px; margin-top: 4px; }
+  .header-meta { position: absolute; right: 0; bottom: 10px; text-align: right; font-size: 11pt; }
   .meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
   .meta-label { font-weight: 700; white-space: nowrap; }
   .meta-input {
     width: 140px; border: none; border-bottom: 1px solid #9ca3af;
-    font-size: 9.5pt; font-family: inherit; text-align: center; padding: 2px 4px;
+    font-size: 11pt; font-family: inherit; text-align: center; padding: 2px 4px;
     background: transparent; outline: none; color: #000; transition: background .15s, border-color .15s;
   }
   .meta-input:hover { background: var(--hover); }
@@ -92,7 +93,7 @@
 
   /* ===== 表格 ===== */
   table.form-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-bottom: 14px; }
-  table.form-table th, table.form-table td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: middle; font-size: 10.5pt; }
+  table.form-table th, table.form-table td { border: 1px solid var(--line); padding: 7px 9px; vertical-align: middle; font-size: 14pt; }
   table.form-table th {
     background: var(--soft); color: var(--ink);
     font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif;
@@ -107,25 +108,25 @@
 
   .cell-input, .cell-textarea {
     width: 100%; border: none; background: transparent;
-    font-size: 10.5pt; font-family: inherit; color: #000; outline: none; padding: 2px 4px; border-radius: 3px;
+    font-size: 14pt; font-family: inherit; color: #000; outline: none; padding: 2px 4px; border-radius: 3px;
   }
   .cell-input::placeholder, .cell-textarea::placeholder { color: #a3acb9; }
   .cell-textarea { resize: none; line-height: 1.45; display: block; }
 
   .cell-msg {
     display: none; font-family: "Noto Sans TC","Microsoft JhengHei",sans-serif;
-    font-size: 8.5pt; color: var(--danger); padding: 1px 4px 0; line-height: 1.3;
+    font-size: 10pt; color: var(--danger); padding: 1px 4px 0; line-height: 1.3;
   }
   td.cell.invalid .cell-msg { display: block; }
 
   .amount-row th, .amount-row td { padding-top: 11px; padding-bottom: 11px; }
-  .chinese-amount-input { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 12.5pt; font-weight: 700; letter-spacing: 2px; color: var(--ink); }
+  .chinese-amount-input { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 15pt; font-weight: 700; letter-spacing: 2px; color: var(--ink); }
   .chinese-amount-input[readonly] { cursor: default; }
   .currency-wrapper { display: flex; align-items: center; gap: 4px; }
-  .currency-symbol { font-size: 12pt; font-weight: 700; color: var(--ink); }
-  .num-amount-input { font-size: 13pt; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+  .currency-symbol { font-size: 15pt; font-weight: 700; color: var(--ink); }
+  .num-amount-input { font-size: 15pt; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
 
-  .checkbox-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 9.5pt; }
+  .checkbox-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 11pt; }
   .checkbox-item {
     display: inline-flex; align-items: center; gap: 5px; cursor: pointer; user-select: none; white-space: nowrap;
     padding: 3px 8px; border: 1px solid #cdd3dc; border-radius: 4px; background: #fff; transition: all .12s;
@@ -135,19 +136,19 @@
   .checkbox-item input { width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; margin: 0; }
 
   .sign-cell { height: 76px; vertical-align: top !important; padding: 4px 6px !important; }
-  .sign-note { width: 100%; height: 64px; border: none; background: transparent; resize: none; font-family: inherit; font-size: 9.5pt; color: #374151; outline: none; text-align: center; }
+  .sign-note { width: 100%; height: 64px; border: none; background: transparent; resize: none; font-family: inherit; font-size: 14pt; color: #374151; outline: none; text-align: center; }
 
   /* ===== 憑證黏貼處 ===== */
   .attach-section { flex: 1; display: flex; flex-direction: column; margin-top: 2px; min-height: 120mm; }
   .attach-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 12px; }
-  .attach-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 11.5pt; font-weight: 700; color: #000; letter-spacing: 2px; white-space: nowrap; }
-  .attach-hint { font-size: 8.5pt; color: #4b5563; text-align: right; }
+  .attach-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 13pt; font-weight: 700; color: #000; letter-spacing: 2px; white-space: nowrap; }
+  .attach-hint { font-size: 10pt; color: #4b5563; text-align: right; }
   .attach-box {
     flex: 1; border: 1.5px dashed #8a94a3; border-radius: 4px;
     display: flex; align-items: center; justify-content: center; padding: 16px;
     background: repeating-linear-gradient(45deg, #fafbfc, #fafbfc 10px, #f6f7f9 10px, #f6f7f9 20px);
   }
-  .attach-watermark { color: #9ca3af; font-size: 11pt; text-align: center; line-height: 1.8; letter-spacing: 1px; pointer-events: none; user-select: none; }
+  .attach-watermark { color: #9ca3af; font-size: 12.5pt; text-align: center; line-height: 1.8; letter-spacing: 1px; pointer-events: none; user-select: none; }
 
   /* ===== 通知 / 對話框 ===== */
   .toast-wrap { position: fixed; top: 68px; right: 20px; z-index: 100; display: flex; flex-direction: column; gap: 10px; width: min(360px, calc(100vw - 32px)); font-family: "Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif; }
@@ -455,32 +456,32 @@
     var d = $('applyDate').value, dateTxt = '';
     if (d) { var p = d.split('-'); dateTxt = (parseInt(p[0], 10) - 1911) + '.' + p[1] + '.' + p[2]; }
     var KAI = "'DFKai-SB','標楷體',KaiTi,serif";
-    var TH = 'border:1px solid #000;background:#f4f5f7;font-family:' + KAI + ';font-weight:bold;text-align:center;padding:6pt 4pt;font-size:10.5pt;';
-    var TD = 'border:1px solid #000;padding:6pt 8pt;font-size:10.5pt;';
+    var TH = 'border:1px solid #000;background:#f4f5f7;mso-ascii-font-family:DFKai-SB;mso-hansi-font-family:DFKai-SB;mso-fareast-font-family:標楷體;font-family:' + KAI + ';font-weight:bold;text-align:center;padding:6pt 4pt;font-size:14pt;';
+    var TD = 'border:1px solid #000;padding:6pt 8pt;font-size:14pt;font-family:' + KAI + ';mso-ascii-font-family:DFKai-SB;mso-hansi-font-family:DFKai-SB;mso-fareast-font-family:標楷體;';
     var TB = ' width="100%" border="1" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:1px solid #000;margin-bottom:12pt;"';
     var amt = rawAmount();
     var h = '';
     h += '<div class="Section1">';
     h += '<div style="border-bottom:2px solid #000;padding-bottom:6pt;margin-bottom:14pt;">';
-    h += '<p style="text-align:center;margin:0;font-family:' + KAI + ';font-size:22pt;font-weight:bold;letter-spacing:6pt;">支出憑證黏貼單</p>';
-    h += '<p style="text-align:center;margin:2pt 0 0 0;font-family:' + KAI + ';font-size:11pt;letter-spacing:3pt;">費用核銷請示單</p>';
-    h += '<p style="text-align:right;margin:4pt 0 0 0;font-size:10pt;">申請日期：' + esc(dateTxt) + '</p>';
+    h += '<p style="text-align:center;margin:0;font-family:' + KAI + ';font-size:24pt;font-weight:bold;letter-spacing:6pt;">支出憑證黏貼單</p>';
+    h += '<p style="text-align:center;margin:2pt 0 0 0;font-family:' + KAI + ';font-size:14pt;letter-spacing:3pt;">費用核銷請示單</p>';
+    h += '<p style="text-align:right;margin:4pt 0 0 0;font-size:11pt;">申請日期：' + esc(dateTxt) + '</p>';
     h += '</div>';
     h += '<table' + TB + '>';
     h += '<tr><th width="17%" style="' + TH + 'width:17%;">申請人</th><td width="33%" style="' + TD + 'width:33%;">' + esc($('applicant').value.trim()) + '&nbsp;</td>' +
          '<th width="17%" style="' + TH + 'width:17%;">聯絡手機</th><td width="33%" style="' + TD + 'width:33%;">' + esc($('phone').value.trim()) + '&nbsp;</td></tr>';
     h += '<tr><th style="' + TH + '">申請事由／用途</th><td colspan="3" style="' + TD + 'height:40pt;">' + esc($('reason').value.trim()) + '&nbsp;</td></tr>';
-    h += '<tr><th style="' + TH + 'height:30pt;">合計金額</th><td colspan="2" style="' + TD + 'font-family:' + KAI + ';font-size:12.5pt;font-weight:bold;letter-spacing:2pt;">' + esc(toChinese(amt)) + '</td>' +
-         '<td style="' + TD + 'font-size:13pt;font-weight:bold;text-align:right;">NT$ ' + esc(fmt(amt)) + '</td></tr>';
+    h += '<tr><th style="' + TH + 'height:30pt;">合計金額</th><td colspan="2" style="' + TD + 'font-family:' + KAI + ';font-size:15pt;font-weight:bold;letter-spacing:2pt;">' + esc(toChinese(amt)) + '</td>' +
+         '<td style="' + TD + 'font-size:15pt;font-weight:bold;text-align:right;">NT$ ' + esc(fmt(amt)) + '</td></tr>';
     h += '<tr><th style="' + TH + '">買受人統一編號</th><td colspan="3" style="' + TD + '">' + esc($('taxId').value.trim()) + '&nbsp;</td></tr>';
     h += '</table>';
     h += '<table' + TB + '>';
     h += '<tr><th style="' + TH + '">核准／批示</th></tr>';
     h += '<tr><td style="' + TD + 'height:70pt;vertical-align:top;">' + esc($('signApprover').value) + '&nbsp;</td></tr>';
     h += '</table>';
-    h += '<p style="margin:6pt 0 2pt 0;font-family:' + KAI + ';font-size:11.5pt;font-weight:bold;letter-spacing:2pt;">單據憑證黏貼處</p>';
-    h += '<p style="margin:0 0 4pt 0;font-size:9pt;color:#555;">請將發票／收據由左至右、由上而下整齊黏貼於虛線框內，勿超出邊界</p>';
-    h += '<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;"><tr><td style="border:1.5pt dashed #666;height:230pt;text-align:center;vertical-align:middle;color:#999;font-size:11pt;padding:16pt;">請於此處貼上發票、收據等原始憑證<br>（若有多張請依序層疊黏貼，並露出金額與統編資訊）</td></tr></table>';
+    h += '<p style="margin:6pt 0 2pt 0;font-family:' + KAI + ';font-size:13pt;font-weight:bold;letter-spacing:2pt;">單據憑證黏貼處</p>';
+    h += '<p style="margin:0 0 4pt 0;font-size:10pt;color:#555;">請將發票／收據由左至右、由上而下整齊黏貼於虛線框內，勿超出邊界</p>';
+    h += '<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;"><tr><td style="border:1.5pt dashed #666;height:165pt;text-align:center;vertical-align:middle;color:#999;font-size:12pt;padding:16pt;">請於此處貼上發票、收據等原始憑證<br>（若有多張請依序層疊黏貼，並露出金額與統編資訊）</td></tr></table>';
     h += '<p style="margin:0;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly;">&nbsp;</p>';
     h += '</div>';
     return '<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
@@ -488,7 +489,7 @@
       '<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom><w:DoNotOptimizeForBrowser/></w:WordDocument></xml><![endif]-->' +
       '<style>@page Section1{size:21cm 29.7cm;margin:1.2cm 1.8cm 1.0cm 1.8cm;mso-page-orientation:portrait;}' +
       'div.Section1{page:Section1;}' +
-      'body{font-family:"PMingLiU","MingLiU","新細明體","Noto Serif TC",serif;font-size:11pt;color:#000;}' +
+      'body,p,td,th,span{font-family:"DFKai-SB","標楷體",KaiTi,serif;mso-fareast-font-family:標楷體;mso-ascii-font-family:DFKai-SB;mso-hansi-font-family:DFKai-SB;}body{font-size:12pt;color:#000;}' +
       'p{margin:0;}table{mso-table-lspace:0;mso-table-rspace:0;}</style></head><body>' + h + '</body></html>';
   }
   $('btnWord').addEventListener('click', function () {
