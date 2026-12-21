@@ -259,14 +259,6 @@
             <input type="text" id="applicant" class="cell-input" placeholder="請輸入姓名" />
             <div class="cell-msg">請輸入申請人姓名</div>
           </td>
-          <th>單位</th>
-          <td class="cell">
-            <input type="text" id="department" class="cell-input" placeholder="請輸入單位" />
-          </td>
-        </tr>
-        <tr>
-          <th>身分證字號</th>
-          <td class="cell"><input type="text" id="idNumber" class="cell-input" placeholder="請輸入身分證字號" maxlength="10" /></td>
           <th>聯絡手機</th>
           <td class="cell"><input type="text" id="phone" class="cell-input" placeholder="09xx-xxx-xxx" inputmode="tel" maxlength="12" /></td>
         </tr>
@@ -292,15 +284,7 @@
         </tr>
         <tr>
           <th>買受人統一編號</th>
-          <td class="cell"><input type="text" id="taxId" class="cell-input" maxlength="8" inputmode="numeric" placeholder="8 碼統編" /></td>
-          <th>付款方式</th>
-          <td>
-            <div class="checkbox-group">
-              <label class="checkbox-item"><input type="checkbox" id="payCash" /> 現金</label>
-              <label class="checkbox-item"><input type="checkbox" id="payTransfer" /> 匯款／轉帳</label>
-              <label class="checkbox-item"><input type="checkbox" id="payPetty" /> 零用金</label>
-            </div>
-          </td>
+          <td colspan="3" class="cell"><input type="text" id="taxId" class="cell-input" maxlength="8" inputmode="numeric" placeholder="8 碼統編" /></td>
         </tr>
       </tbody>
     </table>
@@ -517,8 +501,7 @@
 
   /* 清空 */
   function resetForm() {
-    ['applicant','department','idNumber','phone','reason','amountNumber','amountChinese','signApprover'].forEach(function (id) { $(id).value = ''; });
-    ['payCash','payTransfer','payPetty'].forEach(function (id) { $(id).checked = false; });
+    ['applicant','phone','reason','amountNumber','amountChinese','signApprover'].forEach(function (id) { $(id).value = ''; });
     $('applyDate').value = todayStr();
     $('taxId').value = DEFAULT_TAX_ID;
     document.querySelectorAll('td.invalid').forEach(function (c) { c.classList.remove('invalid'); });
@@ -535,7 +518,6 @@
   $('amountNumber').addEventListener('focus', function () { this.value = rawAmount(); });
   $('amountNumber').addEventListener('blur', function () { this.value = fmt(this.value); });
   $('taxId').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
-  $('idNumber').addEventListener('input', function () { this.value = this.value.toUpperCase(); });
 
   /* 初始化 */
   $('applyDate').value = todayStr();
