@@ -135,8 +135,8 @@
   .checkbox-item:has(input:checked) { border-color: var(--accent); background: var(--focus); font-weight: 700; }
   .checkbox-item input { width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; margin: 0; }
 
-  .sign-cell { height: 46px; vertical-align: top !important; padding: 4px 6px !important; }
-  .sign-note { width: 100%; height: 34px; border: none; background: transparent; resize: none; font-family: inherit; font-size: 14pt; color: #374151; outline: none; text-align: center; }
+  .sign-cell { height: 72px; vertical-align: top !important; padding: 4px 6px !important; }
+  .sign-note { width: 100%; height: 60px; border: none; background: transparent; resize: none; font-family: inherit; font-size: 14pt; color: #374151; outline: none; text-align: center; }
 
   /* ===== 憑證黏貼處 ===== */
   .attach-section { flex: 1; display: flex; flex-direction: column; margin-top: 2px; min-height: 165mm; }
@@ -252,7 +252,7 @@
     </div>
 
     <table class="form-table">
-      <colgroup><col style="width:25%"/><col style="width:25%"/><col style="width:25%"/><col style="width:25%"/></colgroup>
+      <colgroup><col style="width:25%"/><col style="width:20%"/><col style="width:25%"/><col style="width:30%"/></colgroup>
       <tbody>
         <tr>
           <th>申請人<span class="req">*</span></th>
@@ -464,15 +464,15 @@
     h += '<p style="text-align:right;margin:4pt 0 0 0;font-size:11pt;">申請日期：' + esc(dateTxt) + '</p>';
     h += '</div>';
     h += '<table' + TB + '>';
-    h += '<tr><th width="25%" style="' + TH + 'width:25%;">申請人</th><td width="25%" style="' + TD + 'width:25%;">' + esc($('applicant').value.trim()) + '&nbsp;</td>' +
-         '<th width="25%" style="' + TH + 'width:25%;">買受人統一編號</th><td width="25%" style="' + TD + 'width:25%;">' + esc($('taxId').value.trim()) + '&nbsp;</td></tr>';
+    h += '<tr><th width="25%" style="' + TH + 'width:25%;">申請人</th><td width="20%" style="' + TD + 'width:20%;">' + esc($('applicant').value.trim()) + '&nbsp;</td>' +
+         '<th width="25%" style="' + TH + 'width:25%;">買受人統一編號</th><td width="30%" style="' + TD + 'width:30%;">' + esc($('taxId').value.trim()) + '&nbsp;</td></tr>';
     h += '<tr><th style="' + TH + '">申請事由／用途</th><td colspan="3" style="' + TD + 'height:40pt;">' + esc($('reason').value.trim()) + '&nbsp;</td></tr>';
     h += '<tr><th style="' + TH + 'height:30pt;">合計金額</th><td colspan="2" style="' + TD + 'font-family:' + KAI + ';font-size:15pt;font-weight:bold;letter-spacing:2pt;">' + esc(toChinese(amt)) + '</td>' +
          '<td style="' + TD + 'font-size:15pt;font-weight:bold;text-align:right;">NT$ ' + esc(fmt(amt)) + '</td></tr>';
     h += '</table>';
     h += '<table' + TB + '>';
     h += '<tr><th style="' + TH + '">核准／批示</th></tr>';
-    h += '<tr><td style="' + TD + 'height:34pt;vertical-align:top;">' + esc($('signApprover').value) + '&nbsp;</td></tr>';
+    h += '<tr><td style="' + TD + 'height:56pt;vertical-align:top;">' + esc($('signApprover').value) + '&nbsp;</td></tr>';
     h += '</table>';
     h += '<p style="margin:6pt 0 2pt 0;font-family:' + KAI + ';font-size:13pt;font-weight:bold;letter-spacing:2pt;">單據憑證黏貼處</p>';
     h += '<p style="margin:0 0 4pt 0;font-size:10pt;color:#555;">請將發票／收據由左至右、由上而下整齊黏貼於虛線框內，勿超出邊界</p>';
