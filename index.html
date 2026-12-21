@@ -194,7 +194,8 @@
     body { background: #fff; background-image: none; }
     .toolbar, .toast-wrap, .overlay { display: none !important; }
     .page-wrapper { padding: 0; display: block; }
-    .a4-sheet { width: 100%; min-height: 277mm; box-shadow: none; border-radius: 0; padding: 2mm 4mm; margin: 0; }
+    .a4-sheet { width: 100%; height: 273mm; min-height: 0; box-shadow: none; border-radius: 0; padding: 2mm 4mm; margin: 0; overflow: hidden; break-after: avoid; page-break-after: avoid; }
+    .attach-section { min-height: 60mm; }
     table.form-table th { background: var(--soft) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     td.cell, td.cell:hover, td.cell:focus-within, td.cell.invalid { background: transparent !important; box-shadow: none !important; }
     .cell-msg { display: none !important; }
@@ -456,6 +457,20 @@
     var TD = 'border:1px solid #000;padding:6pt 8pt;font-size:14pt;font-family:' + KAI + ';mso-ascii-font-family:DFKai-SB;mso-hansi-font-family:DFKai-SB;mso-fareast-font-family:標楷體;';
     var TB = ' width="100%" border="1" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:1px solid #000;margin-bottom:12pt;"';
     var amt = rawAmount();
+    function estLines(text, perLine) {
+      if (!text) return 1;
+      var n = 0;
+      text.split('\n').forEach(function (para) {
+        var w = 0;
+        for (var i = 0; i < para.length; i++) w += para.charCodeAt(i) > 255 ? 1 : 0.55;
+        n += Math.max(1, Math.ceil(w / perLine));
+      });
+      return n;
+    }
+    // 基準：事由 2 行內、批示 2 行內時虛線框 228pt；內容變多就依行數自動縮短，確保維持一頁
+    var extraPt = Math.max(0, estLines($('reason').value.trim(), 24) - 2) * 20 +
+                  Math.max(0, estLines($('signApprover').value, 32) - 2) * 20;
+    var boxH = Math.max(110, 228 - extraPt);
     var h = '';
     h += '<div class="Section1">';
     h += '<div style="border-bottom:2px solid #000;padding-bottom:6pt;margin-bottom:14pt;">';
@@ -476,7 +491,7 @@
     h += '</table>';
     h += '<p style="margin:6pt 0 2pt 0;font-family:' + KAI + ';font-size:13pt;font-weight:bold;letter-spacing:2pt;">單據憑證黏貼處</p>';
     h += '<p style="margin:0 0 4pt 0;font-size:10pt;color:#555;">請將發票／收據由左至右、由上而下整齊黏貼於虛線框內，勿超出邊界</p>';
-    h += '<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;"><tr><td style="border:1.5pt dashed #666;height:250pt;text-align:center;vertical-align:middle;color:#999;font-size:12pt;padding:16pt;">請於此處貼上發票、收據等原始憑證<br>（若有多張請依序層疊黏貼，並露出金額與統編資訊）</td></tr></table>';
+    h += '<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;"><tr><td style="border:1.5pt dashed #666;height:' + boxH + 'pt;text-align:center;vertical-align:middle;color:#999;font-size:12pt;padding:16pt;">請於此處貼上發票、收據等原始憑證<br>（若有多張請依序層疊黏貼，並露出金額與統編資訊）</td></tr></table>';
     h += '<p style="margin:0;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly;">&nbsp;</p>';
     h += '</div>';
     return '<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">' +
