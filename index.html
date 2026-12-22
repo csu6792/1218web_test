@@ -78,11 +78,11 @@
   }
 
   .header { position: relative; text-align: center; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--line); }
-  .doc-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 24pt; font-weight: 700; letter-spacing: 8px; color: #000; line-height: 1.3; margin-left: 6px; }
+  .doc-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 24pt; font-weight: 400; letter-spacing: 8px; color: #000; line-height: 1.3; margin-left: 6px; }
   .doc-subtitle { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti",serif; font-size: 14pt; color: #374151; letter-spacing: 3px; margin-top: 4px; }
   .header-meta { position: absolute; right: 0; bottom: 10px; text-align: right; font-size: 11pt; }
   .meta-row { display: flex; align-items: center; justify-content: flex-end; gap: 4px; }
-  .meta-label { font-weight: 700; white-space: nowrap; }
+  .meta-label { font-weight: 400; white-space: nowrap; }
   .meta-input {
     width: 140px; border: none; border-bottom: 1px solid #9ca3af;
     font-size: 11pt; font-family: inherit; text-align: center; padding: 2px 4px;
@@ -97,8 +97,9 @@
   table.form-table th {
     background: var(--soft); color: var(--ink);
     font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif;
-    font-weight: 700; text-align: center; letter-spacing: 1.5px;
+    font-weight: 400; text-align: center; letter-spacing: 1.5px;
   }
+  th, td, input, textarea { font-weight: 400 !important; }
   .req { color: var(--danger); margin-left: 2px; font-family: sans-serif; }
 
   td.cell { position: relative; transition: background .15s, box-shadow .15s; }
@@ -120,11 +121,11 @@
   td.cell.invalid .cell-msg { display: block; }
 
   .amount-row th, .amount-row td { padding-top: 11px; padding-bottom: 11px; }
-  .chinese-amount-input { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 15pt; font-weight: 700; letter-spacing: 2px; color: var(--ink); }
+  .chinese-amount-input { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 15pt; font-weight: 400; letter-spacing: 2px; color: var(--ink); }
   .chinese-amount-input[readonly] { cursor: default; }
   .currency-wrapper { display: flex; align-items: center; gap: 4px; }
-  .currency-symbol { font-size: 15pt; font-weight: 700; color: var(--ink); }
-  .num-amount-input { font-size: 15pt; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
+  .currency-symbol { font-size: 15pt; font-weight: 400; color: var(--ink); }
+  .num-amount-input { font-size: 15pt; font-weight: 400; text-align: right; font-variant-numeric: tabular-nums; letter-spacing: .5px; }
 
   .checkbox-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 11pt; }
   .checkbox-item {
@@ -132,7 +133,7 @@
     padding: 3px 8px; border: 1px solid #cdd3dc; border-radius: 4px; background: #fff; transition: all .12s;
   }
   .checkbox-item:hover { border-color: var(--accent); background: var(--hover); }
-  .checkbox-item:has(input:checked) { border-color: var(--accent); background: var(--focus); font-weight: 700; }
+  .checkbox-item:has(input:checked) { border-color: var(--accent); background: var(--focus); font-weight: 400; }
   .checkbox-item input { width: 14px; height: 14px; accent-color: var(--accent); cursor: pointer; margin: 0; }
 
   .sign-cell { height: 72px; vertical-align: top !important; padding: 4px 6px !important; }
@@ -141,7 +142,7 @@
   /* ===== 憑證黏貼處 ===== */
   .attach-section { flex: 1; display: flex; flex-direction: column; margin-top: 2px; min-height: 165mm; }
   .attach-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; gap: 12px; }
-  .attach-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 13pt; font-weight: 700; color: #000; letter-spacing: 2px; white-space: nowrap; }
+  .attach-title { font-family: "DFKai-SB","BiauKai","標楷體","KaiTi","STKaiti","PMingLiU",serif; font-size: 13pt; font-weight: 400; color: #000; letter-spacing: 2px; white-space: nowrap; }
   .attach-hint { font-size: 10pt; color: #4b5563; text-align: right; }
   .attach-box {
     flex: 1; border: 1.5px dashed #8a94a3; border-radius: 4px;
@@ -453,7 +454,7 @@
     var d = $('applyDate').value, dateTxt = '';
     if (d) { var p = d.split('-'); dateTxt = (parseInt(p[0], 10) - 1911) + '.' + p[1] + '.' + p[2]; }
     var KAI = "'DFKai-SB','標楷體',KaiTi,serif";
-    var TH = 'border:1px solid #000;background:#f4f5f7;mso-ascii-font-family:DFKai-SB;mso-hansi-font-family:DFKai-SB;mso-fareast-font-family:標楷體;font-family:' + KAI + ';font-weight:bold;text-align:center;padding:6pt 4pt;font-size:14pt;';
+    var TH = 'border:1px solid #000;background:#f4f5f7;mso-ascii-font-family:DFKai-SB;mso-hansi-font-family:DFKai-SB;mso-fareast-font-family:標楷體;font-family:' + KAI + ';font-weight:normal;text-align:center;padding:6pt 4pt;font-size:14pt;';
     var TD = 'border:1px solid #000;padding:6pt 8pt;font-size:14pt;font-family:' + KAI + ';mso-ascii-font-family:DFKai-SB;mso-hansi-font-family:DFKai-SB;mso-fareast-font-family:標楷體;';
     var TB = ' width="100%" border="1" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;border:1px solid #000;margin-bottom:12pt;"';
     var amt = rawAmount();
@@ -474,7 +475,7 @@
     var h = '';
     h += '<div class="Section1">';
     h += '<div style="border-bottom:2px solid #000;padding-bottom:6pt;margin-bottom:14pt;">';
-    h += '<p style="text-align:center;margin:0;font-family:' + KAI + ';font-size:24pt;font-weight:bold;letter-spacing:6pt;">支出憑證黏貼單</p>';
+    h += '<p style="text-align:center;margin:0;font-family:' + KAI + ';font-size:24pt;font-weight:normal;letter-spacing:6pt;">支出憑證黏貼單</p>';
     h += '<p style="text-align:center;margin:2pt 0 0 0;font-family:' + KAI + ';font-size:14pt;letter-spacing:3pt;">費用核銷請示單</p>';
     h += '<p style="text-align:right;margin:4pt 0 0 0;font-size:11pt;">申請日期：' + esc(dateTxt) + '</p>';
     h += '</div>';
@@ -482,14 +483,14 @@
     h += '<tr><th width="25%" style="' + TH + 'width:25%;">申請人</th><td width="20%" style="' + TD + 'width:20%;">' + esc($('applicant').value.trim()) + '&nbsp;</td>' +
          '<th width="25%" style="' + TH + 'width:25%;">買受人統一編號</th><td width="30%" style="' + TD + 'width:30%;">' + esc($('taxId').value.trim()) + '&nbsp;</td></tr>';
     h += '<tr><th style="' + TH + '">申請事由／用途</th><td colspan="3" style="' + TD + 'height:40pt;">' + esc($('reason').value.trim()) + '&nbsp;</td></tr>';
-    h += '<tr><th style="' + TH + 'height:30pt;">合計金額</th><td colspan="2" style="' + TD + 'font-family:' + KAI + ';font-size:15pt;font-weight:bold;letter-spacing:2pt;">' + esc(toChinese(amt)) + '</td>' +
-         '<td style="' + TD + 'font-size:15pt;font-weight:bold;text-align:right;">NT$ ' + esc(fmt(amt)) + '</td></tr>';
+    h += '<tr><th style="' + TH + 'height:30pt;">合計金額</th><td colspan="2" style="' + TD + 'font-family:' + KAI + ';font-size:15pt;font-weight:normal;letter-spacing:2pt;">' + esc(toChinese(amt)) + '</td>' +
+         '<td style="' + TD + 'font-size:15pt;font-weight:normal;text-align:right;">NT$ ' + esc(fmt(amt)) + '</td></tr>';
     h += '</table>';
     h += '<table' + TB + '>';
     h += '<tr><th style="' + TH + '">核准／批示</th></tr>';
     h += '<tr><td style="' + TD + 'height:56pt;vertical-align:top;">' + esc($('signApprover').value) + '&nbsp;</td></tr>';
     h += '</table>';
-    h += '<p style="margin:6pt 0 2pt 0;font-family:' + KAI + ';font-size:13pt;font-weight:bold;letter-spacing:2pt;">單據憑證黏貼處</p>';
+    h += '<p style="margin:6pt 0 2pt 0;font-family:' + KAI + ';font-size:13pt;font-weight:normal;letter-spacing:2pt;">單據憑證黏貼處</p>';
     h += '<p style="margin:0 0 4pt 0;font-size:10pt;color:#555;">請將發票／收據由左至右、由上而下整齊黏貼於虛線框內，勿超出邊界</p>';
     h += '<table width="100%" cellspacing="0" cellpadding="0" style="width:100%;border-collapse:collapse;"><tr><td style="border:1.5pt dashed #666;height:' + boxH + 'pt;text-align:center;vertical-align:middle;color:#999;font-size:12pt;padding:16pt;">請於此處貼上發票、收據等原始憑證<br>（若有多張請依序層疊黏貼，並露出金額與統編資訊）</td></tr></table>';
     h += '<p style="margin:0;font-size:1pt;line-height:1pt;mso-line-height-rule:exactly;">&nbsp;</p>';
